@@ -1,1 +1,2 @@
 - [api-server quirks](api-server-quirks.md) — must restart workflow to rebuild (no watcher); no `zod/v4` import; scope Express guards by path not chained `use(mw, sub)`.
+- [wouter routing](wouter-routing.md) — match a base+subpaths with `path="/base/*?"`; `/base/:rest*` fails to match the bare base and falls through to 404.

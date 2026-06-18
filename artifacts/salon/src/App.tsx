@@ -84,7 +84,7 @@ function AppContent() {
         <SignUpPage basePath={basePath} />
       </Route>
 
-      <Route path="/admin/:rest*">
+      <Route path="/admin/*?">
         <AdminApp />
       </Route>
 
