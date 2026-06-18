@@ -49,7 +49,15 @@ export async function isAdminUser(
 ): Promise<boolean> {
   if (!userId) return false;
   const admins = parseAdminEmails();
-  if (admins.length === 0) return false;
+  // Demo mode: when no allowlist is configured, any signed-in user is treated
+  // as an admin so the backend is immediately demoable. Set ADMIN_EMAILS to
+  // lock admin access down to specific emails.
+  if (admins.length === 0) {
+    console.warn(
+      "[auth] ADMIN_EMAILS not set — running in demo mode: every signed-in user has admin access.",
+    );
+    return true;
+  }
   const email = await getUserEmail(userId);
   return email ? admins.includes(email) : false;
 }
