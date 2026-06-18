@@ -1,0 +1,1 @@
+- [api-server quirks](api-server-quirks.md) — must restart workflow to rebuild (no watcher); no `zod/v4` import; scope Express guards by path not chained `use(mw, sub)`.

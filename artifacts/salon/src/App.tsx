@@ -15,6 +15,10 @@ import { SignInPage } from "@/pages/auth/SignIn";
 import { SignUpPage } from "@/pages/auth/SignUp";
 
 import { AppLayout } from "@/components/layout/AppLayout";
+import { AdminLayout } from "@/components/layout/AdminLayout";
+import { MyPage } from "@/pages/MyPage";
+import { Booking } from "@/pages/Booking";
+import { ProductsBrowse } from "@/pages/ProductsBrowse";
 import { Dashboard } from "@/pages/dashboard/Dashboard";
 import { MembersPage } from "@/pages/members/MembersPage";
 import { AppointmentsPage } from "@/pages/appointments/AppointmentsPage";
@@ -40,20 +44,33 @@ function stripBase(path: string, base: string) {
   return path;
 }
 
-function MainApp() {
+function CustomerApp() {
   return (
     <AppLayout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/members" component={MembersPage} />
-        <Route path="/appointments" component={AppointmentsPage} />
-        <Route path="/services" component={ServicesPage} />
-        <Route path="/products" component={ProductsPage} />
+        <Route path="/appointments" component={Booking} />
+        <Route path="/products" component={ProductsBrowse} />
+        <Route path="/me" component={MyPage} />
         <Route path="/ai-chat" component={AiChatPage} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
+  );
+}
+
+function AdminApp() {
+  return (
+    <AdminLayout>
+      <Switch>
+        <Route path="/admin" component={Dashboard} />
+        <Route path="/admin/members" component={MembersPage} />
+        <Route path="/admin/appointments" component={AppointmentsPage} />
+        <Route path="/admin/services" component={ServicesPage} />
+        <Route path="/admin/products" component={ProductsPage} />
+        <Route component={NotFound} />
+      </Switch>
+    </AdminLayout>
   );
 }
 
@@ -67,8 +84,12 @@ function AppContent() {
         <SignUpPage basePath={basePath} />
       </Route>
 
+      <Route path="/admin/:rest*">
+        <AdminApp />
+      </Route>
+
       <Route>
-        <MainApp />
+        <CustomerApp />
       </Route>
     </Switch>
   );

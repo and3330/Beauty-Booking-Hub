@@ -336,6 +336,47 @@ export const DeleteAppointmentParams = zod.object({
 
 
 /**
+ * @summary Current customer profile, points and booking history
+ */
+export const GetMeResponse = zod.object({
+  "isAdmin": zod.boolean(),
+  "email": zod.string().nullish(),
+  "name": zod.string().nullish(),
+  "member": zod.union([zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "phone": zod.string(),
+  "email": zod.string().nullish(),
+  "membershipLevel": zod.string(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.coerce.date()
+}),zod.null()]).optional(),
+  "points": zod.number(),
+  "appointments": zod.array(zod.object({
+  "id": zod.number(),
+  "memberId": zod.number(),
+  "serviceId": zod.number(),
+  "appointmentAt": zod.coerce.date(),
+  "status": zod.string(),
+  "notes": zod.string().nullish(),
+  "createdAt": zod.coerce.date(),
+  "memberName": zod.string().nullish(),
+  "serviceName": zod.string().nullish()
+}))
+})
+
+
+/**
+ * @summary Book an appointment as the current customer
+ */
+export const CreateMyAppointmentBody = zod.object({
+  "serviceId": zod.number(),
+  "appointmentAt": zod.coerce.date(),
+  "notes": zod.string().optional()
+})
+
+
+/**
  * @summary Admin dashboard summary counts and aggregates
  */
 export const GetDashboardSummaryResponse = zod.object({

@@ -23,6 +23,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const formatPrice = (price: number) => `NT$ ${price.toLocaleString()}`;
 
+const bannerUrl = `${import.meta.env.BASE_URL}home-banner.jpg`;
+
 export function Home() {
   const { isSignedIn, user } = useUser();
 
@@ -39,17 +41,23 @@ export function Home() {
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/20 via-primary/5 to-secondary/40 p-8 sm:p-12">
-        <div className="relative z-10 max-w-xl space-y-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-background/60 px-3 py-1 text-xs font-medium text-primary">
+      <section className="relative overflow-hidden rounded-3xl min-h-[340px] sm:min-h-[420px] flex items-end">
+        <img
+          src={bannerUrl}
+          alt="蒔蒔教育學院"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10" />
+        <div className="relative z-10 max-w-xl space-y-5 p-8 sm:p-12">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
             <Sparkles className="h-3.5 w-3.5" /> 優雅美業．從容預約
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl leading-tight tracking-tight text-foreground">
+          <h1 className="font-serif text-3xl sm:text-4xl leading-tight tracking-tight text-white">
             {isSignedIn
               ? `歡迎回來，${user?.firstName ?? "貴賓"}`
               : "讓美麗的事業，優雅且從容"}
           </h1>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-white/85 leading-relaxed">
             探索我們的專業療程與精選保養品，線上即可輕鬆預約，還有 AI 美容顧問隨時為您解答各種肌膚保養問題。
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
@@ -65,7 +73,6 @@ export function Home() {
             </Button>
           </div>
         </div>
-        <Flower2Decoration />
       </section>
 
       {/* AI banner */}
@@ -223,14 +230,5 @@ export function Home() {
         </section>
       )}
     </div>
-  );
-}
-
-function Flower2Decoration() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
-    />
   );
 }

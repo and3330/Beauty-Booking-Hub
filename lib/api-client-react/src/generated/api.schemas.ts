@@ -144,6 +144,23 @@ export interface AppointmentUpdate {
   notes?: string;
 }
 
+export interface MeProfile {
+  isAdmin: boolean;
+  /** @nullable */
+  email?: string | null;
+  /** @nullable */
+  name?: string | null;
+  member?: Member | null;
+  points: number;
+  appointments: Appointment[];
+}
+
+export interface BookingInput {
+  serviceId: number;
+  appointmentAt: string;
+  notes?: string;
+}
+
 export interface StatusCount {
   status: string;
   count: number;

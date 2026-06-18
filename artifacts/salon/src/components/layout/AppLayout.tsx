@@ -1,14 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { useClerk, useUser } from "@clerk/react";
+import { useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
 import {
   Home,
   Calendar,
-  Users,
   Package,
+  UserRound,
   Sparkles,
-  Flower2,
   LayoutDashboard,
-  Scissors,
   LogOut,
   LogIn,
 } from "lucide-react";
@@ -28,7 +27,7 @@ const TABS = [
   { href: "/", label: "首頁", icon: Home },
   { href: "/appointments", label: "預約", icon: Calendar },
   { href: "/products", label: "商品", icon: Package },
-  { href: "/members", label: "會員", icon: Users },
+  { href: "/me", label: "會員", icon: UserRound },
 ];
 
 function isActive(location: string, href: string) {
@@ -39,6 +38,10 @@ function isActive(location: string, href: string) {
 function TopBar() {
   const { isSignedIn, user } = useUser();
   const { signOut } = useClerk();
+  const { data: me } = useGetMe({
+    query: { queryKey: getGetMeQueryKey(), enabled: !!isSignedIn },
+  });
+  const isAdmin = !!me?.isAdmin;
 
   const handleSignOut = () => {
     signOut(() => {
@@ -49,9 +52,12 @@ function TopBar() {
   return (
     <header className="h-14 border-b border-border/50 bg-card/80 backdrop-blur-md sticky top-0 z-40">
       <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-primary hover:opacity-90 transition-opacity">
-          <Flower2 className="h-5 w-5" />
-          <span className="font-serif text-lg font-medium text-foreground tracking-wide">Serene Salon</span>
+        <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+          <img
+            src={`${import.meta.env.BASE_URL}logo-shishi.webp`}
+            alt="蒔蒔教育學院 SHI SHI SCHOOL"
+            className="h-8 w-auto dark:invert dark:brightness-0 dark:contrast-200"
+          />
         </Link>
 
         <div className="flex items-center gap-1">
@@ -92,15 +98,17 @@ function TopBar() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/dashboard">
-                    <LayoutDashboard className="h-4 w-4 mr-2" /> 管理後台
+                  <Link href="/me">
+                    <UserRound className="h-4 w-4 mr-2" /> 我的會員
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/services">
-                    <Scissors className="h-4 w-4 mr-2" /> 服務項目
-                  </Link>
-                </DropdownMenuItem>
+                {isAdmin && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/admin">
+                      <LayoutDashboard className="h-4 w-4 mr-2" /> 管理後台
+                    </Link>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleSignOut}>
                   <LogOut className="h-4 w-4 mr-2" /> 登出
